@@ -1,0 +1,23 @@
+# Practical 7
+**Course: Fundamentals of Computer Science (26CSE0107)**  
+**Student: Sambhav Jain | Roll No: 2610990093 | Group: G9**  
+
+
+## Title
+
+To understand the basic concepts of version control and perform fundamental Git operations such as repository creation, staging, committing, and viewing commit history.
+
+
+## Objective
+
+To introduce students to the principles of Distributed Version Control Systems (DVCS) using Git, providing hands-on experience in initializing repositories, managing file lifecycles across the working directory, staging area, and local repository, and inspecting historical project snapshots.
+
+Key Commands Covered:
+- git init, git config --global, git status
+- git add <file>, git add .
+- git commit -m "message"
+- git diff
+- git log, git log --oneline, git log --stat, git log --oneline --graph
+
+Source File Included:
+- git_basics.sh

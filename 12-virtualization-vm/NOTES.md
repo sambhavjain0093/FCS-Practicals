@@ -1,0 +1,21 @@
+# Practical 12
+**Course: Fundamentals of Computer Science (26CSE0107)**  
+**Student: Sambhav Jain | Roll No: 2610990093 | Group: G9**  
+
+
+## Title
+
+To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+
+VM Configuration:
+- Virtualization Software: Oracle VirtualBox
+- Virtual Machine Name: Kali-Lab
+- Guest OS: Kali Linux / Ubuntu Linux (64-bit)
+- RAM Allocated: 2048 MB (2 GB)
+- Virtual Disk: 20 GB (VDI, Dynamically allocated)
+
+Result:
+A virtual machine named Kali-Lab was successfully created using VirtualBox, Linux was installed, and basic Linux operations were executed inside the virtual machine.
+
+Source File Included:
+- virtualization_ops.sh
