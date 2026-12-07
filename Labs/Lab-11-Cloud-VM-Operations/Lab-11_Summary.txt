@@ -1,0 +1,134 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 11  (Page 58 of the practical file)
+
+TITLE   : Creating and Configuring a Cloud-Based Virtual Machine & Performing Basic Linux Operations
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO5
+====================================================================================================
+Objective
+---------
+
+To create and configure an Ubuntu Linux cloud virtual machine (cloud-lab-vm) on Google Cloud Compute
+Engine and execute fundamental Linux file, directory, user, memory, disk, and kernel administration
+commands via SSH.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Create a Cloud VM: Configure and launch the cloud-lab-vm instance on Google Compute Engine
+    (region, machine type, boot disk, and VPC network).
+  * Connect Securely: Open an SSH session to the running VM from the browser.
+  * Administer the VM: Execute basic Linux file, directory, user, memory, disk, and kernel
+    administration commands and record their output.
+
+Detailed Theory  -  Cloud-Based Virtual Machines
+------------------------------------------------
+
+A cloud-based Virtual Machine (VM) is a software-emulated computer hosted inside a cloud provider's
+data center on enterprise-grade hypervisors. Unlike local VMs, cloud VMs provide global
+accessibility over Secure Shell (SSH), elastic vertical/horizontal scaling, persistent SSD/HDD block
+storage, and virtual private cloud (VPC) networking.
+
+Procedure & VM Configuration Parameters
+---------------------------------------
+
+1. Sign in to Google Cloud Console -> Navigation Menu -> Compute Engine -> VM Instances -> Click
+    Create Instance.
+
+2. Configure the instance using the following specifications and click Create:
+
++------------------------------+---------------------------------------------------+
+| Configuration Parameter      | Selected Value                                    |
++==============================+===================================================+
+| VM Instance Name             | cloud-lab-vm                                      |
++------------------------------+---------------------------------------------------+
+| Region / Zone                | us-central1 / us-central1-a                       |
++------------------------------+---------------------------------------------------+
+| Machine Type                 | e2-micro (2 vCPU shared, 1 GB Memory)             |
++------------------------------+---------------------------------------------------+
+| Boot Disk / Operating System | Ubuntu 22.04 LTS (10 GB Standard Persistent Disk) |
++------------------------------+---------------------------------------------------+
+| Network Interface            | Default VPC (Internal IP + Ephemeral External IP) |
++------------------------------+---------------------------------------------------+
+
+3. Once the status indicator turns green (RUNNING), click the SSH button next to cloud-lab-vm to
+    open the secure browser terminal and execute all 10 required Linux operations.
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 11.1: Cloud VM Browser SSH Session Executing File, User, Memory (free -h), Disk (df -h), and Kernel (uname -a) Commands
+               file: screenshots/figure-11-1.png
+
+  [SCREENSHOT] Figure 11.2: Inspecting OS Release (/etc/os-release), Block Storage Partitions (lsblk), and Private IP (hostname -I)
+               file: screenshots/figure-11-2.png
+
+Observation Table
+-----------------
+
++----------+---------------------+-----------------------------+-----------------------------------+
+| S. No.   | Operation           | Command                     | Observed Result                   |
++==========+=====================+=============================+===================================+
+| 1        | Display current     | pwd                         | /home/sambhavjain                |
+|          | directory           |                             |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 2        | List files and      | ls                          | Displayed directory entries       |
+|          | directories         |                             |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 3        | Create a new        | mkdir cloudlab              | Directory 'cloudlab' created      |
+|          | directory           |                             |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 4        | Enter the directory | cd cloudlab                 | Prompt changed to ~/cloudlab      |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 5        | Create file with    | echo "Cloud Computing Lab"  | File test.txt created             |
+|          | content             | > test.txt                  |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 6        | Display file        | cat test.txt                | Cloud Computing Lab               |
+|          | contents            |                             |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 7        | Display current     | whoami                      | sambhavjain                      |
+|          | user                |                             |                                   |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 8        | Check RAM           | free -h                     | Total: 968Mi, Used: 214Mi,        |
+|          | utilization         |                             | Available: 608Mi                  |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 9        | Check disk space    | df -h /                     | /dev/root: 9.6G total, 2.3G used, |
+|          | usage               |                             | 7.3G avail (24%)                  |
++----------+---------------------+-----------------------------+-----------------------------------+
+| 10       | Check Linux kernel  | uname -a                    | Linux sambhavjain 6.5.0-1018-gcp |
+|          | version             |                             | x86_64 GNU/Linux                  |
++----------+---------------------+-----------------------------+-----------------------------------+
+
+Result
+------
+
+The cloud-based Ubuntu Linux virtual machine (cloud-lab-vm) was successfully created, configured,
+accessed via browser SSH, and verified across all 10 Linux administration and system telemetry
+operations.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What protocol is used to securely access a remote Linux cloud VM?
+     Ans: SSH (Secure Shell, TCP port 22), which encrypts all terminal commands, output, and
+     authentication traffic.
+
+Q2. What is the difference between df -h and free -h?
+     Ans: df -h reports mounted filesystem disk storage capacity and usage, whereas free -h reports
+     volatile physical RAM and swap memory usage.
+
+Q3. What does the '-gcp' suffix in uname -a kernel version indicate?
+     Ans: It indicates a Google Cloud Platform-optimized Ubuntu Linux kernel compiled with
+     cloud-specific virtual hardware drivers.
+
+====================================================================================================
+END OF PROGRAM 11 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

@@ -1,0 +1,136 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 9  (Page 51 of the practical file)
+
+TITLE   : Creating and Managing a GitHub Repository & Synchronizing Local and Remote Repositories
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO4
+====================================================================================================
+Objective
+---------
+
+To equip students with practical fluency in remote version control using Git and GitHub, covering
+remote repository creation, HTTPS/PAT authentication, remote binding (git remote add), publishing
+(git push -u), replication (git clone), and bidirectional synchronization (git fetch and git pull).
+
+Specific Learning Outcomes
+--------------------------
+
+  * Create an empty remote repository on GitHub and configure authentication via SSH key or Personal
+    Access Token (PAT).
+  * Link a local repository to a remote alias (origin) and verify fetch/push endpoints with git
+    remote -v.
+  * Publish local commits to GitHub and configure upstream branch tracking via git push -u origin
+    main.
+  * Simulate multi-developer collaboration by cloning into a secondary workspace, pushing changes,
+    and pulling updates back into the primary workspace.
+
+Remote Git Commands Reference
+-----------------------------
+
++--------------------+--------------------------------------+------------------------------------+
+| Command            | Action                               | Key Options & Notes                |
++====================+======================================+====================================+
+| git remote add     | Binds a remote GitHub URL to local   | Standard alias for primary remote  |
+| origin <url>       | alias 'origin'                       | repository                         |
++--------------------+--------------------------------------+------------------------------------+
+| git remote -v      | Lists all configured remote fetch    | Confirms exact HTTPS or SSH        |
+|                    | and push URLs                        | endpoint                           |
++--------------------+--------------------------------------+------------------------------------+
+| git remote show    | Displays detailed remote tracking    | Shows HEAD branch and pull/push    |
+| origin             | branch mapping                       | merge status                       |
++--------------------+--------------------------------------+------------------------------------+
+| git push -u origin | Uploads local main commits to GitHub | -u (--set-upstream) links local    |
+| main               |                                      | and remote branches                |
++--------------------+--------------------------------------+------------------------------------+
+| git clone <url>    | Downloads complete repository        | Automatically sets up 'origin'     |
+| [dir]              | history into [dir]                   | remote                             |
++--------------------+--------------------------------------+------------------------------------+
+| git fetch origin   | Downloads remote commits without     | Safe inspection before merging     |
+|                    | modifying local files                |                                    |
++--------------------+--------------------------------------+------------------------------------+
+| git pull origin    | Fetches and merges remote changes    | Equivalent to git fetch + git      |
+| main               | into current branch                  | merge                              |
++--------------------+--------------------------------------+------------------------------------+
+
+Hands-On Procedure
+------------------
+
+Step 1: Log in to GitHub -> Click '+' -> New repository -> Name: github-sync-demo -> Keep completely
+empty (uncheck README, .gitignore, license) -> Click Create repository and copy the HTTPS URL.
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | # Step 2: Initialize local repository and push to GitHub
+  | mkdir ~/github-sync-demo && cd ~/github-sync-demo
+  | git init
+  | echo "# GitHub Synchronization Lab" > README.md
+  | echo "console.log('Sync complete!');" > index.js
+  | git add . && git commit -m "feat: Initial project setup"
+  | git branch -M main
+  | git remote add origin https://github.com/sambhavjain/github-sync-demo.git
+  | git remote -v
+  | git push -u origin main
+  | 
+  | # Step 3: Clone into a secondary workspace, modify, and push
+  | cd ~
+  | git clone https://github.com/sambhavjain/github-sync-demo.git cloned_project
+  | cd ~/cloned_project
+  | echo "New line added from secondary environment." >> README.md
+  | git add README.md
+  | git commit -m "docs: Update README from secondary workspace"
+  | git push
+  | 
+  | # Step 4: Synchronize updates back to primary workspace
+  | cd ~/github-sync-demo
+  | git pull origin main
+  | cat README.md
+  | git log --oneline
+  | git fetch origin && git remote show origin
+  --------------------------------------------------------------------------------------------------
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 9.1: Initializing Local Repository, Binding Remote 'origin', and Pushing to GitHub (git push -u)
+               file: screenshots/figure-9-1.png
+
+  [SCREENSHOT] Figure 9.2: Cloning Remote Repository, Pushing Update from Secondary Copy, and Pulling into Primary Workspace
+               file: screenshots/figure-9-2.png
+
+  [SCREENSHOT] Figure 9.3: Verifying Remote Tracking Status with git fetch, git status -sb, and git remote show origin
+               file: screenshots/figure-9-3.png
+
+Result
+------
+
+A remote GitHub repository (github-sync-demo) was successfully created, linked to a local
+repository, published via git push, cloned into a secondary folder, updated, and synchronized back
+to the primary workspace via fast-forward git pull.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is the difference between git fetch and git pull?
+     Ans: git fetch downloads new commits and refs from the remote without changing your working
+     files, whereas git pull runs git fetch followed immediately by git merge (or rebase) into your
+     active branch.
+
+Q2. Why does GitHub require a Personal Access Token (PAT) or SSH key instead of an account password?
+     Ans: Account password authentication for Git HTTPS operations was deprecated for stronger
+     security; PATs provide scoped, revocable, time-limited credentials, and SSH keys use asymmetric
+     cryptography.
+
+Q3. What does the -u flag do in git push -u origin main?
+     Ans: It sets origin/main as the upstream tracking branch for local main, allowing future
+     commands to simply run git push or git pull without specifying remote and branch names.
+
+====================================================================================================
+END OF PROGRAM 9 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

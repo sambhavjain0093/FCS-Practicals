@@ -1,0 +1,381 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 1  (Page 1 of the practical file)
+
+TITLE   : Installation: Configuration & Customisations of Linux; Introduction to GCC Compiler: Basics, Compilation, Execution, Time Stamping & Automating Execution using Makefile
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO1, CO2
+====================================================================================================
+Objective
+---------
+
+By the end of this experiment, students will be able to successfully download, install, configure,
+and customize a Linux distribution (Ubuntu 22.04 LTS) on an Oracle VM VirtualBox virtual machine
+using step-by-step hardware allocation and post-installation verification procedures.
+
+Hardware & Software Requirements
+--------------------------------
+
+  * Host Computer/Laptop with 64-bit x86_64 processor supporting hardware virtualization (Intel VT-x
+    or AMD-V enabled in BIOS/UEFI).
+  * Minimum 8 GB host RAM (at least 2048 MB allocated to the guest VM) and 25 GB free physical disk
+    space.
+  * Oracle VM VirtualBox (Type-2 Hypervisor) and official Ubuntu 22.04 LTS Desktop 64-bit ISO image.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Prepare the Environment: Download and install Oracle VM VirtualBox and verify the Ubuntu Linux
+    ISO image.
+  * Configure the Virtual Machine: Create a new VM instance with appropriate virtual hardware
+    settings (allocated RAM, CPU cores, video memory, and dynamically allocated VDI disk size).
+  * Execute the OS Installation: Attach the ISO to the virtual optical drive, boot the VM, complete
+    the Ubuntu installation wizard, and configure user credentials.
+  * Verify Functionality: Launch Ubuntu Linux, verify kernel/CPU parameters, and enable VirtualBox
+    Guest Additions for seamless screen scaling and shared clipboard integration.
+
+Detailed Theory  -  Introduction to Linux
+-----------------------------------------
+
+Linux is a Unix-like operating system kernel initially developed by Linus Torvalds in 1991. It forms
+the core component of hundreds of Linux distributions (such as Ubuntu, Fedora, Debian, Red Hat
+Enterprise Linux, and Arch Linux), which bundle the Linux kernel with GNU system utilities, shells,
+package managers, and desktop environments.
+
+Linux is open-source software distributed under the GNU General Public License (GPL), allowing
+anyone to inspect, modify, and redistribute its source code. Architecturally, Linux separates
+privileged kernel space (hardware drivers, process scheduling, memory management, virtual
+filesystem, networking stack) from user space (shells, compilers, GUI applications). Because of its
+stability, security, low overhead, and multi-architecture support, Linux powers the majority of
+cloud servers, supercomputers, Android devices, and embedded systems worldwide.
+
+Step-by-Step Procedure for Installation
+---------------------------------------
+
+1. Visit the official Oracle VirtualBox website (https://www.virtualbox.org/) and download the
+    installer matching your host operating system (Windows, macOS, or Linux). Complete the
+    installation wizard.
+
+2. Choose a Linux distribution (Ubuntu 22.04 LTS) and download its official 64-bit Desktop ISO file
+    from ubuntu.com.
+
+3. Open Oracle VM VirtualBox Manager and click the 'New' button. Enter a descriptive Name (e.g.,
+    Ubuntu 22.04), select Machine Folder, set Type to 'Linux', and Version to 'Ubuntu (64-bit)'.
+    Click Next.
+
+4. Allocate Memory (RAM) to the virtual machine. Allocate at least 2048 MB (2 GB) to ensure smooth
+    GUI performance while leaving adequate memory for the host OS. Click Next.
+
+5. Under Hard Disk, select 'Create a virtual hard disk now' and click Create.
+
+6. Choose the default hard disk file type 'VDI (VirtualBox Disk Image)' and click Next.
+
+7. Under Storage on physical hard disk, select 'Dynamically allocated' (grows as files are added,
+    conserving host disk space) rather than 'Fixed size'. Click Next.
+
+8. Choose the virtual disk file location and specify a size of 10 GB to 25 GB. Click Create.
+
+9. Select the newly created VM and click 'Settings'. Under System -> Processor, allocate 2 or more
+    CPU cores. Under Display, adjust video memory (16–128 MB). Under Storage -> Controller: IDE,
+    click the empty optical drive and select the downloaded Ubuntu ISO image.
+
+10. Click 'Start' to boot the VM from the ISO image. Follow the Ubuntu setup wizard (select
+    language, keyboard layout, timezone, disk partitioning, and username/password). Once
+    installation finishes, eject the virtual ISO and restart the VM.
+
+Configuration & Customization Screenshots
+-----------------------------------------
+
+  [SCREENSHOT] Figure 1.1: Creating a New Virtual Machine (Name and Operating System Selection)
+               file: screenshots/figure-1-1.png
+
+  [SCREENSHOT] Figure 1.2: Allocating Memory (RAM) Size in VirtualBox
+               file: screenshots/figure-1-2.png
+
+  [SCREENSHOT] Figure 1.3: Selecting 'Create a virtual hard disk now'
+               file: screenshots/figure-1-3.png
+
+  [SCREENSHOT] Figure 1.4: Choosing Dynamically Allocated Storage on Physical Hard Disk
+               file: screenshots/figure-1-4.png
+
+  [SCREENSHOT] Figure 1.5: Configuring Virtual Hard Disk File Location and Size
+               file: screenshots/figure-1-5.png
+
+  [SCREENSHOT] Figure 1.6: Configuring Processor Cores and Execution Cap under VM Settings
+               file: screenshots/figure-1-6.png
+
+Output & Post-Installation Verification
+---------------------------------------
+
+  [SCREENSHOT] Figure 1.7: Oracle VM VirtualBox Manager Displaying Running Ubuntu Linux Virtual Machine
+               file: screenshots/figure-1-7.png
+
+  [SCREENSHOT] Figure 1.8: Verifying Ubuntu OS Release, Kernel Version, Virtual CPUs, and Guest Additions Module
+               file: screenshots/figure-1-8.png
+
+Part B: Introduction to GCC Compiler, Time Stamping & Makefile
+--------------------------------------------------------------
+
+Objective
+---------
+
+To provide a foundational understanding of the GNU Compiler Collection (GCC) toolchain, examine the
+four sequential stages of C compilation, compile and execute C programs on Linux, inspect and modify
+file timestamps using stat and touch, and automate multi-file C builds using a GNU Makefile.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Explain the modular architecture (Frontend, Middle-end, Backend) and four compilation stages of
+    GCC.
+  * Install and verify the build-essential toolchain (gcc, g++, make) on Ubuntu Linux.
+  * Use key GCC command-line flags (-E, -S, -c, -o, -Wall, -v) to inspect intermediate build
+    artifacts (.i, .s, .o).
+  * Inspect and manually update Access, Modify, and Change timestamps using stat and touch.
+  * Write and execute a Makefile with dependency rules and a clean target to automate multi-file C
+    builds.
+
+Detailed Theory  -  GCC Architecture & 4-Stage Compilation Pipeline
+-------------------------------------------------------------------
+
+The GNU Compiler Collection (GCC) is an open-source compiler suite developed by the GNU Project
+supporting C, C++, Fortran, Ada, and Go. GCC translates human-readable C source code into
+architecture-specific machine code through four distinct stages:
+
++------------+--------------+----------+----------+------------------------------------------------+
+| Stage      | Tool /       | GCC Flag | Output   | Operation Performed                            |
+|            | Component    |          | File     |                                                |
++============+==============+==========+==========+================================================+
+| 1. Preproc | cpp (C Prepr | gcc -E   | *.i      | Expands #include headers, substitutes #define  |
+| essing     | ocessor)     |          |          | macros, removes comments                       |
++------------+--------------+----------+----------+------------------------------------------------+
+| 2. Compila | cc1 (C       | gcc -S   | *.s      | Performs syntax/semantic checks, optimization, |
+| tion       | Compiler)    |          |          | and generates Assembly code                    |
++------------+--------------+----------+----------+------------------------------------------------+
+| 3.         | as (GNU      | gcc -c   | *.o      | Translates assembly mnemonics into relocatable |
+| Assembly   | Assembler)   |          |          | binary object code                             |
++------------+--------------+----------+----------+------------------------------------------------+
+| 4. Linking | ld (GNU      | gcc -o   | a.out /  | Links object files with C standard library     |
+|            | Linker)      |          | bin      | (libc) into an executable binary               |
++------------+--------------+----------+----------+------------------------------------------------+
+
+Part B.1: Installation & Verification of GCC on Linux
+-----------------------------------------------------
+
+Verify if GCC is already installed using gcc --version. If absent, update package repositories and
+install build-essential:
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | sudo apt update
+  | sudo apt install build-essential
+  | gcc --version
+  | gcc -v
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 1.9: Updating Ubuntu APT Package Index (sudo apt update)
+               file: screenshots/figure-1-9.png
+
+  [SCREENSHOT] Figure 1.10: Installing the build-essential Package (gcc, g++, make)
+               file: screenshots/figure-1-10.png
+
+  [SCREENSHOT] Figure 1.11: Verifying GCC Compiler Version Output
+               file: screenshots/figure-1-11.png
+
+  [SCREENSHOT] Figure 1.12: Inspecting Detailed GCC Build Configuration with gcc --version and gcc -v
+               file: screenshots/figure-1-12.png
+
+Part B.2: Four-Stage Compilation & Execution of a C Program
+-----------------------------------------------------------
+
+Create File1.c using touch and nano, write a standard C program, compile it with gcc File1.c
+(producing default executable a.out), and execute it via ./a.out:
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | #include <stdio.h>
+  | void main()
+  | {
+  |     printf("Hello Everyone, This is the FCS Practical");
+  | }
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 1.13: Writing C Source Code in GNU Nano Editor (File1.c)
+               file: screenshots/figure-1-13.png
+
+  [SCREENSHOT] Figure 1.14: Compiling File1.c with GCC and Executing ./a.out
+               file: screenshots/figure-1-14.png
+
+  [SCREENSHOT] Figure 1.15: Creating, Compiling, and Running hello.c via vi and GCC
+               file: screenshots/figure-1-15.png
+
+  [SCREENSHOT] Figure 1.16: Stepping Through GCC Compilation Stages (-E, -S, -c, -o) and Checking Exit Status
+               file: screenshots/figure-1-16.png
+
+Part B.3: File Time Stamping (stat & touch)
+-------------------------------------------
+
+Every file in a Linux filesystem stores three primary inode timestamps:
+
+  * Access Timestamp (atime): Records the last time a file's contents were read (e.g., via cat or
+    less).
+  * Modify Timestamp (mtime): Records the last time a file's actual data contents were added,
+    edited, or truncated.
+  * Change Timestamp (ctime): Records the last time file metadata (permissions, ownership, link
+    count, or timestamps themselves) changed.
+Users inspect all timestamps simultaneously using stat <filename>, and manually override access (-a)
+or modification (-m) timestamps using touch -t [[CC]YY]MMDDhhmm[.ss]:
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | stat File2.txt
+  | touch -a -t 200010192015.16 File2.txt
+  | touch -m -t 202210181920.10 File2.txt
+  | stat File2.txt
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 1.17: Inspecting and Modifying Access & Modify Timestamps of File2.txt using stat and touch
+               file: screenshots/figure-1-17.png
+
+  [SCREENSHOT] Figure 1.18: Checking File Listing Timestamps with ls -lu, ls -l, ls -lc, and stat
+               file: screenshots/figure-1-18.png
+
+  [SCREENSHOT] Figure 1.19: Modifying Timestamps on g4.txt and Performing File/Directory Cleanup
+               file: screenshots/figure-1-19.png
+
+Part B.4: Automating Multi-File Execution using Makefile
+--------------------------------------------------------
+
+When a C project spans multiple source files and header files, recompiling everything manually is
+error-prone. The GNU make utility reads a Makefile containing target-dependency rules and compares
+file modification timestamps to recompile only outdated files.
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | /* calc.h */
+  | int add(int, int);
+  | int sub(int, int);
+  | int mul(int, int);
+  | 
+  | /* add.c */
+  | #include "calc.h"
+  | int add(int a, int b) { return a + b; }
+  | 
+  | /* sub.c */
+  | #include "calc.h"
+  | int sub(int a, int b) { return a - b; }
+  | 
+  | /* mul.c */
+  | #include "calc.h"
+  | int mul(int a, int b) { return a * b; }
+  | 
+  | /* main.c */
+  | #include <stdio.h>
+  | #include "calc.h"
+  | void main() {
+  |     int a, b, c;
+  |     printf("Welcome to main\n");
+  |     a = add(3, 4); printf("sum is %d\n", a);
+  |     b = sub(3, 2); printf("sub is %d\n", b);
+  |     c = mul(3, 2); printf("mul is %d\n", c);
+  | }
+  --------------------------------------------------------------------------------------------------
+
+Create the makefile (ensuring recipe lines are indented with a literal TAB character):
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | test.exe: main.o add.o sub.o mul.o
+  | 	gcc -o test.exe main.o add.o sub.o mul.o
+  | main.o: main.c calc.h
+  | 	gcc -c main.c
+  | add.o: add.c calc.h
+  | 	gcc -c add.c
+  | sub.o: sub.c calc.h
+  | 	gcc -c sub.c
+  | mul.o: mul.c calc.h
+  | 	gcc -c mul.c
+  | clean:
+  | 	rm -f *.o *.exe
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 1.20: Creating Modular C Source Files and Header File (main.c, add.c, sub.c, mul.c, calc.h)
+               file: screenshots/figure-1-20.png
+
+  [SCREENSHOT] Figure 1.21: Creating the Makefile and Invoking make
+               file: screenshots/figure-1-21.png
+
+  [SCREENSHOT] Figure 1.22: Complete Makefile Build, Program Execution (./test.exe), and Cleanup (make clean)
+               file: screenshots/figure-1-22.png
+
+Compiler Diagnostics (-Wall & -g) and Common Build Errors
+---------------------------------------------------------
+
+Enabling -Wall activates all major compiler warnings (such as unused variables, implicit
+declarations, and format mismatches), while -g embeds DWARF debugging symbols for GDB inspection:
+
+  [SCREENSHOT] Figure 1.23: Enabling Compiler Warnings (-Wall) and Debug Symbols (-g) on warn_demo.c
+               file: screenshots/figure-1-23.png
+
++------------------+-----------------------------------+------------------------------------------+
+| Common Error     | Root Cause                        | Resolution                               |
++==================+===================================+==========================================+
+| Makefile:        | Recipe line indented with spaces  | Replace leading spaces in makefile       |
+| missing          | instead of a literal TAB          | recipe lines with a single TAB           |
+| separator        |                                   |                                          |
++------------------+-----------------------------------+------------------------------------------+
+| undefined        | Missing object file (.o) during   | Include all compiled .o files in the     |
+| reference to     | final gcc linking stage           | linker command or Makefile rule          |
+| 'add'            |                                   |                                          |
++------------------+-----------------------------------+------------------------------------------+
+| gcc: command not | build-essential toolchain not     | Run 'sudo apt update && sudo apt install |
+| found            | installed yet                     | build-essential'                         |
++------------------+-----------------------------------+------------------------------------------+
+
+Result
+------
+
+Ubuntu Linux (64-bit) was successfully installed, configured, and verified inside Oracle VM
+VirtualBox. Post-installation terminal checks confirmed the active Linux kernel, virtualized CPU
+cores, and loaded VirtualBox Guest Additions kernel module (vboxguest).
+
+The GCC compiler toolchain was verified, all four compilation stages were inspected, C programs were
+compiled and executed, file timestamps were modified via touch and verified with stat, and a
+multi-file C project was automated successfully using a GNU Makefile.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is the difference between Dynamically Allocated and Fixed Size virtual hard disks?
+     Ans: A dynamically allocated VDI file starts small and grows on the host disk only as data is
+     written inside the VM (up to its configured limit), whereas a fixed-size disk reserves the
+     entire capacity on the host immediately.
+
+Q2. Why is VirtualBox Guest Additions installed after OS setup?
+     Ans: Guest Additions installs specialized guest device drivers that enable automatic display
+     resolution resizing, seamless mouse pointer integration, shared folders, and bidirectional
+     host-guest clipboard sharing.
+
+Q3. What is the role of the Linux kernel?
+     Ans: The kernel is the core of the operating system that mediates access between user-space
+     applications and physical/virtual hardware, managing CPU scheduling, memory, filesystems, and
+     I/O devices.
+
+Q4. Why does make rely on file timestamps?
+     Ans: Make compares the modification timestamp (mtime) of each target against its prerequisite
+     files; it only rebuilds targets whose dependencies are newer, saving compilation time in large
+     projects.
+
+Q5. What happens when you change atime or mtime using touch?
+     Ans: Linux automatically updates the ctime (Change timestamp) to the current system time
+     because the file's inode metadata was modified.
+
+Q6. What is the difference between gcc -c and gcc -o?
+     Ans: gcc -c compiles and assembles a source file into an object file (.o) without linking,
+     whereas gcc -o specifies the output filename for the linked executable.
+
+====================================================================================================
+END OF PROGRAM 1 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

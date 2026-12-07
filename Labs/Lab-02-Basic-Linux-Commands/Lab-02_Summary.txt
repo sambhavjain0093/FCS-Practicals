@@ -1,0 +1,153 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 2  (Page 19 of the practical file)
+
+TITLE   : Basic Commands of Linux OS: Navigation (ls, cd), File Manipulation (cp, mv, rm), Viewing (cat, less), whereis, whatis and their Options
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO1
+====================================================================================================
+Objective
+---------
+
+To develop foundational Linux Command-Line Interface (CLI) fluency for navigating the filesystem
+tree, safely copying, moving, renaming, and deleting files, inspecting textual files, and querying
+command binaries and manual summaries.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Navigate the Linux directory hierarchy using absolute and relative paths with ls and cd.
+  * Perform safe file manipulation (cp, mv, rm) using protective and verbose flags (-i, -v, -r, -f).
+  * Display short and long text files using cat (whole-file output) and less (paginated navigation).
+  * Locate system executables and manual pages using whereis and whatis.
+
+Detailed Command & Options Reference
+------------------------------------
+
++----------+----------+-----------+----------------------------------------------------------------+
+| Category | Command  | Syntax    | Key Options & Description                                      |
++==========+==========+===========+================================================================+
+| Navigati | ls       | ls        | -l (long listing with permissions/size/date), -a (hidden       |
+| on       |          | [OPTIONS] | files), -h (human-readable sizes), -R (recursive), -t (sort by |
+|          |          | [DIR]     | time)                                                          |
++----------+----------+-----------+----------------------------------------------------------------+
+| Navigati | cd       | cd [DIR_P | cd ~ or cd (home), cd .. (parent), cd - (previous dir), cd /   |
+| on       |          | ATH]      | (root directory)                                               |
++----------+----------+-----------+----------------------------------------------------------------+
+| File Ops | cp       | cp [OPT]  | -r/-R (copy folders recursively), -i (interactive overwrite    |
+|          |          | SRC DEST  | prompt), -v (verbose), -u (update only if newer)               |
++----------+----------+-----------+----------------------------------------------------------------+
+| File Ops | mv       | mv [OPT]  | Moves or renames files/folders; -i (prompt), -f (force), -v    |
+|          |          | SRC DEST  | (verbose), -n (no-clobber)                                     |
++----------+----------+-----------+----------------------------------------------------------------+
+| File Ops | rm       | rm [OPT]  | Permanently deletes files (no Trash); -r/-R (recursive), -f    |
+|          |          | FILE...   | (force), -i (confirm every deletion), -d (empty dir)           |
++----------+----------+-----------+----------------------------------------------------------------+
+| Viewing  | cat      | cat [OPT] | Prints full file to stdout; -n (number all lines), -b (non-    |
+|          |          | FILE...   | empty lines), -E ($ at line end), -s (squeeze blanks)          |
++----------+----------+-----------+----------------------------------------------------------------+
+| Viewing  | less     | less      | Paginated viewer; -N (line numbers), /pattern (search), n/N    |
+|          |          | [OPT]     | (next/prev match), g/G (start/end), q (quit)                   |
+|          |          | FILE      |                                                                |
++----------+----------+-----------+----------------------------------------------------------------+
+| System   | whereis  | whereis   | Locates binary (-b), manual page (-m), and source (-s) paths   |
+| Info     |          | [OPT] CMD | for a command                                                  |
++----------+----------+-----------+----------------------------------------------------------------+
+| System   | whatis   | whatis    | Displays single-line manual summary; -w (wildcard), -r         |
+| Info     |          | [OPT] CMD | (regular expression)                                           |
++----------+----------+-----------+----------------------------------------------------------------+
+
+Additional Utility Commands Covered
+-----------------------------------
+
+  * ln: Creates hard or symbolic (-s) links/shortcuts to files.
+  * clear: Clears the terminal screen buffer.
+  * ps: Displays active running processes in the current terminal.
+  * echo: Outputs text strings or environment variables to standard output.
+  * grep: Searches files or command output for lines matching a specified string/regex pattern.
+
+Hands-On Lab Procedure
+----------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | # 1. Workspace setup & navigation
+  | pwd
+  | mkdir -p ~/linux_lab/docs
+  | cd ~/linux_lab
+  | 
+  | # 2. File creation & manipulation
+  | echo "Line 1: Linux system administration" > sample.txt
+  | echo "Line 2: Command line interface basics" >> sample.txt
+  | cp -v sample.txt docs/sample_backup.txt
+  | mv -v sample.txt primary.txt
+  | 
+  | # 3. File viewing & system inquiry
+  | cat -n primary.txt
+  | whereis ls
+  | whatis cat less
+  | 
+  | # 4. Safe interactive cleanup
+  | cd ~
+  | rm -r -i ~/linux_lab
+  --------------------------------------------------------------------------------------------------
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 2.1: Inspecting Directory Listings with ls -l ~, ls -l, ls, and Checking User with whoami
+               file: screenshots/figure-2-1.png
+
+  [SCREENSHOT] Figure 2.2: Creating Directories, Navigating with cd, Creating Sample.txt, and Viewing with cat
+               file: screenshots/figure-2-2.png
+
+  [SCREENSHOT] Figure 2.3: Editing Sample.txt Inside GNU Nano Editor
+               file: screenshots/figure-2-3.png
+
+  [SCREENSHOT] Figure 2.4: Deleting Sample.txt using rm and Verifying Removal with ls
+               file: screenshots/figure-2-4.png
+
+  [SCREENSHOT] Figure 2.5: Executing cp -v, mv -v, cat -n, whereis, whatis, and Safe Interactive Cleanup (rm -r -i)
+               file: screenshots/figure-2-5.png
+
+Text Filtering (grep), Word Count (wc), and File Permissions (chmod)
+--------------------------------------------------------------------
+
+In addition to basic navigation and file manipulation, Linux administrators regularly search file
+contents with grep, count lines/words/bytes with wc, and update access modes with chmod:
+
+  [SCREENSHOT] Figure 2.6: Searching Patterns with grep -in, Counting with wc -lwc, and Setting Mode 640 with chmod
+               file: screenshots/figure-2-6.png
+
+Result
+------
+
+All fundamental Linux navigation, file manipulation, text viewing, and documentation lookup commands
+were executed and verified successfully using their standard options.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. Why is rm -rf considered dangerous in Linux?
+     Ans: Linux CLI deletions bypass any graphical Trash/Recycle Bin; rm -rf recursively and
+     forcibly deletes files and directories without prompting, making data recovery extremely
+     difficult.
+
+Q2. When should you prefer less over cat?
+     Ans: cat dumps the entire file to the terminal at once (best for short files), whereas less
+     loads pages lazily on demand with backward/forward scrolling and search (essential for large
+     log files).
+
+Q3. What is the difference between > and >> redirection operators?
+     Ans: > overwrites the destination file (or creates it if absent), while >> appends new output
+     to the end of an existing file without erasing previous content.
+
+====================================================================================================
+END OF PROGRAM 2 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

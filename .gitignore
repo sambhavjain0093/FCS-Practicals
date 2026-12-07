@@ -1,4 +1,24 @@
-*.exe
-*.out
+# Build artefacts produced when compiling the lab programs
+build/
 *.o
+*.i
+*.s
+*.exe
+a.out
+fork_demo
+exec_demo
+wait_demo
+sbrk_demo
+malloc_demo
+rss_demo
+File1
+File1_debug
+test.exe
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
 .DS_Store
+Thumbs.db
+~$*.docx

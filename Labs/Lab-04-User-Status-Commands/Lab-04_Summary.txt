@@ -1,0 +1,116 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 4  (Page 29 of the practical file)
+
+TITLE   : Execute Basic and User Status Commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their Options
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO1
+====================================================================================================
+Objective
+---------
+
+To introduce Linux system administration, user session auditing, privilege escalation, kernel and
+resource telemetry, built-in documentation systems, and terminal/power management commands.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Audit active user identity, UID/GID, group memberships, login sessions, and terminal devices
+    (whoami, id, who, tty).
+  * Elevate privileges safely using su and sudo while understanding /etc/sudoers controls.
+  * Inspect kernel details, system uptime, memory utilization, network hostname, and date/calendar
+    (uname, uptime, free, hostname, date, cal).
+  * Consult manual pages, shell built-in help, and command history (man, help, history) and manage
+    terminal display/reboots (clear, reboot).
+
+Comprehensive Command & Options Reference
+-----------------------------------------
+
++----------+--------------+-------------------------------+--------------------------------------+
+| Group    | Command      | Purpose                       | Key Options                          |
++==========+==============+===============================+======================================+
+| User     | whoami       | Prints effective username of  | (No standard options)                |
+| Identity |              | current session               |                                      |
++----------+--------------+-------------------------------+--------------------------------------+
+| User     | id           | Displays UID, GID, and        | -u (UID), -g (primary GID), -G (all  |
+| Identity |              | supplementary groups          | GIDs), -n (names)                    |
++----------+--------------+-------------------------------+--------------------------------------+
+| User     | who          | Lists currently logged-in     | -H (column headings), -b (last boot  |
+| Identity |              | users and sessions            | time), -a (all)                      |
++----------+--------------+-------------------------------+--------------------------------------+
+| User     | tty          | Prints terminal device file   | -s (silent exit status only)         |
+| Identity |              | connected to stdin            |                                      |
++----------+--------------+-------------------------------+--------------------------------------+
+| Privileg | su           | Switches shell session to     | - / -l (login shell), -c 'cmd'       |
+| es       |              | another user                  | (single command)                     |
++----------+--------------+-------------------------------+--------------------------------------+
+| Privileg | sudo         | Runs commands with            | -u <user>, -i (root login shell), -l |
+| es       |              | root/target privileges        | (list rights), -v, -k                |
++----------+--------------+-------------------------------+--------------------------------------+
+| Telemetr | uname        | Displays kernel and machine   | -a (all), -s (kernel name), -r       |
+| y        |              | architecture info             | (release), -m (arch)                 |
++----------+--------------+-------------------------------+--------------------------------------+
+| Telemetr | uptime       | Shows running duration,       | -p (pretty format), -s (running      |
+| y        |              | users, load averages          | since timestamp)                     |
++----------+--------------+-------------------------------+--------------------------------------+
+| Telemetr | free         | Displays physical RAM and     | -h (human-readable), -m (MB), -g     |
+| y        |              | swap usage                    | (GB), -s <sec>                       |
++----------+--------------+-------------------------------+--------------------------------------+
+| Telemetr | hostname     | Displays or sets system       | -i (bound IP), -I (all interface     |
+| y        |              | network hostname              | IPs), -f (FQDN)                      |
++----------+--------------+-------------------------------+--------------------------------------+
+| Telemetr | date / cal   | Displays/formats date &       | date -u, +"%Y-%m-%d %H:%M:%S"; cal   |
+| y        |              | terminal calendar             | -3, -y, -j                           |
++----------+--------------+-------------------------------+--------------------------------------+
+| Help/His | man / help / | Manual pages, Bash built-ins, | man -k/-f, help -d/-m, history N /   |
+| tory     | history      | command log                   | -c / -d                              |
++----------+--------------+-------------------------------+--------------------------------------+
+| Control  | clear /      | Clears terminal / restarts    | clear -x (keep scrollback); reboot   |
+|          | reboot       | operating system              | -f / -p                              |
++----------+--------------+-------------------------------+--------------------------------------+
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 4.1: Auditing User Identity (whoami, id, who -H, tty), Sudo Privileges (sudo -l), and Built-in Help
+               file: screenshots/figure-4-1.png
+
+  [SCREENSHOT] Figure 4.2: Checking Kernel, Uptime, RAM, IP Address, Custom Date, Calendar, and Command History
+               file: screenshots/figure-4-2.png
+
+  [SCREENSHOT] Figure 4.3: Checking Boot Time (uptime -s), Memory in MB (free -m), 3-Month Calendar (cal -3), and man -f
+               file: screenshots/figure-4-3.png
+
+Result
+------
+
+All user identity, privilege inspection, system telemetry, documentation, and terminal management
+commands were executed and verified. System output confirmed Ubuntu Linux kernel 6.5.0-28-generic
+(x86_64), 3.8 GiB RAM, active terminal /dev/pts/0, and full sudo privileges for sambhavjain.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is the difference between su and sudo?
+     Ans: su switches the entire shell to another user (typically root, requiring the target user's
+     password), whereas sudo executes a single command with elevated privileges using the invoking
+     user's own password and logs the action for auditing.
+
+Q2. Why does help work for cd but not for ls?
+     Ans: help only documents Bash shell built-in commands (like cd, echo, alias, history), whereas
+     ls is an external binary located in /usr/bin/ls documented via man ls.
+
+Q3. What do the three numbers in uptime load average represent?
+     Ans: They represent the average number of runnable or uninterruptible processes over the last 1
+     minute, 5 minutes, and 15 minutes.
+
+====================================================================================================
+END OF PROGRAM 4 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

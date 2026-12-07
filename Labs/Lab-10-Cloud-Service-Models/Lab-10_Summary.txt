@@ -1,0 +1,108 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 10  (Page 55 of the practical file)
+
+TITLE   : Cloud Computing Service Models: IaaS, PaaS, and SaaS
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO5
+====================================================================================================
+Objective
+---------
+
+To understand the fundamental concepts and shared-responsibility boundaries of Cloud Computing
+service models - Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a
+Service (SaaS) - and perform a hands-on cloud practical on Google Cloud Platform.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Differentiate the Service Models: Explain IaaS, PaaS, and SaaS and the shared-responsibility
+    boundary between provider and customer.
+  * Use IaaS: Create an Ubuntu e2-micro VM on Google Compute Engine and run basic Linux commands
+    over browser SSH.
+  * Observe PaaS: Inspect a managed Google App Engine environment and note that no OS or server
+    administration is required.
+  * Use SaaS: Create, auto-save, and share a cloud document in Google Docs without any local
+    installation.
+
+Detailed Theory  -  Cloud Service Models
+----------------------------------------
+
+Cloud computing delivers on-demand computing resources (servers, storage, databases, networking,
+software) over the Internet with elastic scalability and pay-as-you-go pricing. The three primary
+service models differ in how much of the technology stack the cloud provider manages versus the
+customer:
+
++----------+------------+------------------+------------------+-----------------+------------------+
+| Model    | Full Form  | Simple Meaning   | Managed by       | Managed by User | Real-World       |
+|          |            |                  | Provider         |                 | Examples         |
++==========+============+==================+==================+=================+==================+
+| IaaS     | Infrastruc | Rent virtual     | Physical         | Guest OS,       | Google Compute   |
+|          | ture as a  | servers/storage  | hardware,        | runtime,        | Engine, AWS EC2, |
+|          | Service    | from the cloud   | virtualization,  | middleware,     | Azure VMs        |
+|          |            |                  | networking       | apps, data      |                  |
++----------+------------+------------------+------------------+-----------------+------------------+
+| PaaS     | Platform   | Develop & deploy | Hardware, OS,    | Application     | Google App       |
+|          | as a       | apps without     | runtime,         | source code &   | Engine, Azure    |
+|          | Service    | managing servers | scaling, patches | data            | App Service,     |
+|          |            |                  |                  |                 | Heroku           |
++----------+------------+------------------+------------------+-----------------+------------------+
+| SaaS     | Software   | Use complete     | Entire stack     | User data &     | Google Docs,     |
+|          | as a       | software         | (hardware, OS,   | account         | Gmail, Microsoft |
+|          | Service    | directly online  | app, updates)    | settings only   | 365              |
++----------+------------+------------------+------------------+-----------------+------------------+
+
+Step-by-Step Practical Implementation
+-------------------------------------
+
+  * Part A  -  IaaS (Google Compute Engine): Opened Google Cloud Console -> Compute Engine -> VM
+    Instances -> Create Instance. Configured VM Name: cloud-lab, OS: Ubuntu 22.04 LTS, Machine Type:
+    e2-micro. Clicked Create, launched the browser SSH terminal, and executed pwd, ls, mkdir
+    cloudlab, cd cloudlab, echo "Hello Cloud" > test.txt, cat test.txt, and ls -l.
+  * Part B  -  PaaS (Google App Engine): Opened Google App Engine and inspected the managed
+    application environment (gcloud app describe), observing how code deployment, runtime patching,
+    and automatic traffic scaling require zero OS or server administration.
+  * Part C  -  SaaS (Google Docs): Opened Google Docs in the browser, created a new cloud document,
+    typed sample notes, saved automatically to Google Drive, and shared it via link - requiring zero
+    local software installation or infrastructure management.
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 10.1: Verifying Running Compute Engine VM (IaaS) and App Engine Status (PaaS) in Google Cloud Shell
+               file: screenshots/figure-10-1.png
+
+  [SCREENSHOT] Figure 10.2: Executing Linux Commands Inside Google Cloud Ubuntu VM via Browser SSH (IaaS Practical)
+               file: screenshots/figure-10-2.png
+
+Observation & Result
+--------------------
+
+An Ubuntu Linux virtual machine (cloud-lab) was successfully provisioned and accessed over the
+Internet via browser SSH, demonstrating IaaS. Managed application deployment via Google App Engine
+demonstrated PaaS, and online document editing via Google Docs demonstrated SaaS.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. Which cloud service model gives the user the highest level of OS and network control?
+     Ans: IaaS (Infrastructure as a Service) gives full root/administrative control over the
+     virtualized operating system, firewall rules, and installed software.
+
+Q2. Why do startups often choose PaaS over IaaS for web applications?
+     Ans: PaaS eliminates server provisioning, OS security patching, load balancer configuration,
+     and manual scaling, allowing developers to focus purely on writing application code.
+
+Q3. Give one example each of IaaS, PaaS, and SaaS from Google Cloud / Google Workspace.
+     Ans: IaaS: Google Compute Engine; PaaS: Google App Engine; SaaS: Google Docs / Gmail.
+
+====================================================================================================
+END OF PROGRAM 10 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

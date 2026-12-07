@@ -1,0 +1,122 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 8  (Page 48 of the practical file)
+
+TITLE   : Basic Linux Command-Line Operations: File Management, Directory Navigation, File Viewing & Obtaining Help
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO1
+====================================================================================================
+Objective
+---------
+
+To establish comprehensive proficiency in Linux CLI workflows, combining nested directory creation,
+multi-file creation and archiving, selective text inspection (cat, less, head, tail), built-in
+documentation search (whatis, --help, man -k), and interactive cleanup.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Construct structured workspace trees with mkdir -p and verify recursive hierarchies via ls -R.
+  * Create, populate, back up, move, and rename project files using touch, echo redirection, cp, and
+    mv.
+  * Inspect complete files (cat -n), top lines (head), bottom lines (tail), and large system files
+    (less).
+  * Independently research command flags and manual sections using whatis, --help, and man -k.
+
+Command Quick-Reference Summary
+-------------------------------
+
++----------+-----------------+---------------------------+----------------------------------------+
+| Category | Command         | Primary Function          | Frequently Used Options                |
++==========+=================+===========================+========================================+
+| Navigati | pwd / ls / cd   | Locate, list, and change  | ls -l, -a, -h, -R; cd ~, .., -         |
+| on       |                 | directories               |                                        |
++----------+-----------------+---------------------------+----------------------------------------+
+| Manageme | mkdir / touch   | Create directories &      | mkdir -p (parents), -v (verbose)       |
+| nt       |                 | empty files               |                                        |
++----------+-----------------+---------------------------+----------------------------------------+
+| Manageme | cp / mv / rm /  | Copy, move/rename, remove | -r (recursive), -i (prompt), -v        |
+| nt       | rmdir           | files/dirs                | (verbose), -f (force)                  |
++----------+-----------------+---------------------------+----------------------------------------+
+| Viewing  | cat / less      | Display full file or      | cat -n (line numbers); less -N,        |
+|          |                 | paginated view            | /search, q                             |
++----------+-----------------+---------------------------+----------------------------------------+
+| Viewing  | head / tail     | View first or last N      | -n <count> (default 10 lines), tail -f |
+|          |                 | lines of a file           | (follow)                               |
++----------+-----------------+---------------------------+----------------------------------------+
+| Help     | man / whatis /  | Manual pages, summaries,  | man -k <keyword>, man <section> <cmd>  |
+| System   | --help          | quick flags               |                                        |
++----------+-----------------+---------------------------+----------------------------------------+
+
+Hands-On Lab Procedure
+----------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | # 1. Structure & file creation
+  | mkdir -p ~/cli_lab/notes ~/cli_lab/data
+  | cd ~/cli_lab
+  | touch notes/day1.txt notes/day2.txt data/dataset1.csv
+  | ls -R
+  | 
+  | # 2. Content generation, backup & archiving
+  | echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+  | echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+  | cp notes/day1.txt notes/day1_backup.txt
+  | mv notes/day1_backup.txt data/
+  | mv notes/day2.txt notes/day2_archived.txt
+  | 
+  | # 3. File viewing & documentation inquiry
+  | cat -n notes/day1.txt notes/day2_archived.txt
+  | head -n 3 /etc/passwd
+  | tail -n 4 /etc/passwd
+  | whatis cp ls
+  | man -k "directory" | head -n 4
+  | 
+  | # 4. Safe interactive cleanup
+  | cd ~
+  | rm -i ~/cli_lab/data/day1_backup.txt ~/cli_lab/data/dataset1.csv
+  | rmdir ~/cli_lab/data
+  | rm -r -i ~/cli_lab
+  --------------------------------------------------------------------------------------------------
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 8.1: Creating ~/cli_lab Workspace, Manipulating Files, Inspecting via cat -n & head, and Querying whatis
+               file: screenshots/figure-8-1.png
+
+  [SCREENSHOT] Figure 8.2: Viewing Tail Lines (/etc/passwd), Keyword Manual Search (man -k), and Interactive Cleanup
+               file: screenshots/figure-8-2.png
+
+Result
+------
+
+All Linux CLI file management, text inspection (cat, head, tail), documentation lookup (whatis, man
+-k), and interactive deletion workflows were executed cleanly without errors.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is the difference between head and tail?
+     Ans: head outputs the first N lines of a file (default 10), while tail outputs the last N
+     lines; tail -f is widely used to monitor live log files in real time.
+
+Q2. What does man -k 'directory' do?
+     Ans: It acts like the apropos command, searching all manual page short descriptions for the
+     keyword 'directory' and listing matching commands and man sections.
+
+Q3. What do man section numbers (e.g., 1 vs 2) signify?
+     Ans: Section 1 covers general user commands (e.g., ls, cp), Section 2 covers Linux kernel
+     system calls (e.g., fork, brk), and Section 3 covers C library functions (e.g., printf,
+     malloc).
+
+====================================================================================================
+END OF PROGRAM 8 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

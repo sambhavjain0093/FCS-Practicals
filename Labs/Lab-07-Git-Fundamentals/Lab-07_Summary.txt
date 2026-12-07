@@ -1,0 +1,147 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 7  (Page 43 of the practical file)
+
+TITLE   : Version Control Concepts and Fundamental Git Operations (init, status, add, commit, diff, log)
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO4
+====================================================================================================
+Objective
+---------
+
+To introduce Distributed Version Control Systems (DVCS) using Git, providing hands-on proficiency in
+configuring Git identity, initializing repositories, managing file transitions across the Working
+Directory, Staging Area (Index), and Local Repository, and inspecting project history.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Explain the three-tree architecture of Git (Working Directory, Staging Area, Local Repository).
+  * Install and configure Git global metadata (user.name, user.email, init.defaultBranch).
+  * Initialize repositories (git init), track state (git status), stage files (git add), and record
+    immutable snapshots (git commit).
+  * Inspect line-level modifications (git diff) and analyze history logs (git log --oneline, --stat,
+    --graph).
+
+Detailed Theory  -  Git Three-Stage Workflow
+--------------------------------------------
+
+A Version Control System (VCS) tracks source code revisions over time, enabling collaboration,
+auditing, and rollback. Unlike Centralized VCS (such as SVN), Git is a Distributed VCS where every
+developer holds a complete local mirror of the repository history inside the hidden .git directory.
+Every tracked file moves through three primary states:
+
+  * 1. Working Directory: Files edited on disk that differ from the last committed snapshot
+    (Untracked or Modified).
+  * 2. Staging Area (Index): An intermediate holding area where specific changes are curated via git
+    add before committing.
+  * 3. Local Repository (.git): Permanent, cryptographically hashed (SHA-1) commit snapshots stored
+    in .git/objects.
+
+Git Command Quick Reference
+---------------------------
+
++-------------------------------+-----------------------------------------------------------------+
+| Command                       | Description                                                     |
++===============================+=================================================================+
+| git config --global ...       | Sets global author name, email, and default branch name (main)  |
++-------------------------------+-----------------------------------------------------------------+
+| git init                      | Initializes a new empty Git repository (.git folder) in the     |
+|                               | current directory                                               |
++-------------------------------+-----------------------------------------------------------------+
+| git status                    | Displays untracked, modified, and staged file states            |
++-------------------------------+-----------------------------------------------------------------+
+| git add <file> / git add .    | Moves specified or all file changes into the Staging Area       |
++-------------------------------+-----------------------------------------------------------------+
+| git commit -m "message"       | Records staged snapshot permanently into local repository       |
+|                               | history                                                         |
++-------------------------------+-----------------------------------------------------------------+
+| git diff                      | Displays line-by-line unstaged modifications against the last   |
+|                               | commit                                                          |
++-------------------------------+-----------------------------------------------------------------+
+| git log --oneline / --stat /  | Displays condensed commit history, file diff stats, or ASCII    |
+| --graph                       | branch graph                                                    |
++-------------------------------+-----------------------------------------------------------------+
+
+Hands-On Procedure
+------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | # 1. Global configuration
+  | git config --global user.name "Sambhav Jain"
+  | git config --global user.email "sambhavjain0093@users.noreply.github.com"
+  | git config --global init.defaultBranch main
+  | git config --list
+  | 
+  | # 2. Repository initialization & first commit
+  | mkdir ~/git_demo && cd ~/git_demo
+  | git init
+  | echo "# Git Fundamentals Demo" > README.md
+  | echo "console.log('Hello Git');" > app.js
+  | git status
+  | git add .
+  | git commit -m "Initial commit: Add README.md and app.js"
+  | 
+  | # 3. Iterative modification, diff & history inspection
+  | echo "This lab covers basic Git operations." >> README.md
+  | git diff
+  | git add README.md
+  | git commit -m "docs: Update README with lab summary"
+  | git log --oneline
+  | git log --stat
+  | git log --graph --oneline --decorate --all
+  --------------------------------------------------------------------------------------------------
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 7.1: Initializing Local Git Repository, Checking Status, Staging, and Creating Root Commit
+               file: screenshots/figure-7-1.png
+
+  [SCREENSHOT] Figure 7.2: Reviewing Line-by-Line Changes (git diff), Second Commit, and History Logs (git log)
+               file: screenshots/figure-7-2.png
+
+  [SCREENSHOT] Figure 7.3: Verifying Global Git Configuration (git config --list) and Branch Graph (git log --graph)
+               file: screenshots/figure-7-3.png
+
+Branching & Fast-Forward Merging Extension
+------------------------------------------
+
+To isolate experimental edits from the primary main branch, Git supports lightweight branching (git
+checkout -b) and merging (git merge) back into main once changes are verified:
+
+  [SCREENSHOT] Figure 7.4: Creating a Feature Branch, Committing Changes, and Fast-Forward Merging into main
+               file: screenshots/figure-7-4.png
+
+Result
+------
+
+Git was configured globally, a new repository was initialized in ~/git_demo, multiple snapshots were
+staged and committed cleanly, line differences were audited with git diff, and full commit metadata
+was inspected using git log.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. Why does Git have a Staging Area (Index) instead of committing directly?
+     Ans: The staging area lets developers split unrelated edits across multiple files into clean,
+     logical, atomic commits rather than bundling every working-directory edit into one commit.
+
+Q2. What is stored inside the hidden .git directory?
+     Ans: It stores the entire object database (blobs, trees, commits), branch references (HEAD,
+     refs/heads/main), configuration, hooks, and the staging index.
+
+Q3. What is the difference between git log --oneline and git log --stat?
+     Ans: --oneline shows only the abbreviated commit hash and subject line per commit, while --stat
+     additionally lists modified files and insertion/deletion counts.
+
+====================================================================================================
+END OF PROGRAM 7 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

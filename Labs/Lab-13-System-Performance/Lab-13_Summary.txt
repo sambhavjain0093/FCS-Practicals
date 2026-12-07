@@ -1,0 +1,158 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 13  (Page 64 of the practical file)
+
+TITLE   : Computer System Performance Analysis using top, htop, vmstat, iostat, and free
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO5
+====================================================================================================
+Objective
+---------
+
+To analyze Linux computer system performance by monitoring real-time CPU utilization, memory and
+swap consumption, disk I/O throughput, and active processes using top, htop, vmstat, iostat, and
+free.
+
+Requirements
+------------
+
+  * Ubuntu Linux OS (Host or Virtual Machine) with Terminal access.
+  * System monitoring packages: procps (top, vmstat, free), htop (sudo apt install htop), and
+    sysstat (sudo apt install sysstat for iostat).
+
+Specific Learning Outcomes
+--------------------------
+
+  * Monitor CPU and Processes: Use top and htop to observe real-time CPU utilization and active
+    processes.
+  * Monitor Memory and I/O: Use vmstat, iostat, and free to analyse virtual memory, swap, context
+    switches, and disk throughput.
+  * Install Monitoring Tools: Install the htop and sysstat packages and interpret the output of each
+    utility.
+
+Detailed Theory  -  Linux Performance Monitoring Utilities
+----------------------------------------------------------
+
+Diagnosing system bottlenecks requires observing four core hardware subsystems: CPU, Memory, Disk
+I/O, and Process Scheduling. Linux exposes real-time kernel statistics through the /proc and /sys
+virtual filesystems, which performance tools read and summarize:
+
++----------+----------+------------------------------------------+---------------------------------+
+| Command  | Package  | Primary Monitoring Scope                 | Key Exit / Usage Controls       |
++==========+==========+==========================================+=================================+
+| top      | procps   | Dynamic real-time view of CPU%, MEM%,    | Press 'q' to quit, 'M' sort by  |
+|          |          | load average, and running PIDs           | memory, 'P' sort by CPU         |
++----------+----------+------------------------------------------+---------------------------------+
+| htop     | htop     | Interactive color-coded CPU/memory bars, | Press 'F5' for tree view, 'F9'  |
+|          |          | process tree, and signal management      | to kill, 'F10' to quit          |
++----------+----------+------------------------------------------+---------------------------------+
+| vmstat   | procps   | Processes, virtual memory, swap-in/out,  | vmstat 2 (updates every 2s);    |
+|          |          | block I/O, interrupts, context switches  | Ctrl+C to stop                  |
++----------+----------+------------------------------------------+---------------------------------+
+| iostat   | sysstat  | CPU utilization averages and per-device  | iostat 2 (continuous every 2s); |
+|          |          | disk TPS, kB_read/s, kB_wrtn/s           | Ctrl+C to stop                  |
++----------+----------+------------------------------------------+---------------------------------+
+| free -h  | procps   | Total, used, free, shared, buff/cache,   | -h for human-readable GiB/MiB   |
+|          |          | available RAM and swap memory            | units                           |
++----------+----------+------------------------------------------+---------------------------------+
+
+Hands-On Procedure
+------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | # 1. Monitor live CPU & processes with top (press 'q' to exit)
+  | top
+  | 
+  | # 2. Install and run interactive htop (press 'F10' to exit)
+  | sudo apt update && sudo apt install -y htop
+  | htop
+  | 
+  | # 3. Monitor virtual memory, context switches & CPU every 2 seconds
+  | vmstat 2 3
+  | 
+  | # 4. Install sysstat and monitor CPU & disk I/O throughput
+  | sudo apt install -y sysstat
+  | iostat
+  | 
+  | # 5. Inspect human-readable RAM & Swap usage
+  | free -h
+  --------------------------------------------------------------------------------------------------
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 13.1: Monitoring Real-Time CPU Utilization, Memory, and Running Processes using top
+               file: screenshots/figure-13-1.png
+
+  [SCREENSHOT] Figure 13.2: Interactive Color-Coded Resource & Process Monitoring using htop
+               file: screenshots/figure-13-2.png
+
+  [SCREENSHOT] Figure 13.3: Analyzing Virtual Memory (vmstat 2 3), Disk I/O Activity (iostat), and RAM/Swap (free -h)
+               file: screenshots/figure-13-3.png
+
+Observation Table
+-----------------
+
++----------+----------+-------------------+--------------------------------------------------------+
+| S. No.   | Command  | Parameter         | Observed Output & Performance Analysis                 |
+|          |          | Monitored         |                                                        |
++==========+==========+===================+========================================================+
+| 1        | top      | CPU & Running     | 194 tasks (1 running, 193 sleeping), CPU: 3.2% us,     |
+|          |          | Processes         | 1.1% sy, 95.4% id; Mem: 1142.6 MiB used                |
++----------+----------+-------------------+--------------------------------------------------------+
+| 2        | htop     | Interactive CPU,  | CPU 6.4%, Mem 1.14G/3.82G, Swp 0K/2.00G; gnome-shell   |
+|          |          | Mem & PIDs        | (2.4% CPU) & firefox (1.1% CPU) top consumers          |
++----------+----------+-------------------+--------------------------------------------------------+
+| 3        | vmstat 2 | Procs, Memory &   | r=0–1, b=0, swpd=0, free ~1.56 GB, cs=274–342/s, CPU   |
+|          | 3        | Context Switches  | idle 96–98% (healthy low-load system)                  |
++----------+----------+-------------------+--------------------------------------------------------+
+| 4        | iostat   | CPU & Disk I/O    | avg-cpu: 2.45% user, 0.94% sys, 0.18% iowait, 96.41%   |
+|          |          | Activity          | idle; sda: 4.12 tps, 142.30 kB_read/s, 48.15 kB_wrtn/s |
++----------+----------+-------------------+--------------------------------------------------------+
+| 5        | free -h  | Physical Memory & | Mem: 3.8Gi total, 1.1Gi used, 1.5Gi free, 1.2Gi        |
+|          |          | Swap              | buff/cache, 2.4Gi available; Swap: 2.0Gi completely    |
+|          |          |                   | free                                                   |
++----------+----------+-------------------+--------------------------------------------------------+
+
+Sorting Top Memory Consumers (ps aux) & Directory Disk Usage (du)
+-----------------------------------------------------------------
+
+Complementing live interactive tools (top/htop), non-interactive snapshots via ps aux --sort=-%mem
+and du -sh allow administrators to script automated memory and storage audits:
+
+  [SCREENSHOT] Figure 13.4: Auditing Top Memory-Consuming Processes (ps aux) and Workspace Storage (du -sh)
+               file: screenshots/figure-13-4.png
+
+Result
+------
+
+The performance of the Linux computer system was successfully analyzed across CPU utilization,
+memory and swap distribution, disk I/O throughput, and active process scheduling using top, htop,
+vmstat, iostat, and free. All metrics indicated a healthy, responsive system with zero swap
+thrashing and over 95% idle CPU headroom.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What does high %wa (I/O wait) in top or iostat indicate?
+     Ans: High %iowait indicates that the CPU is sitting idle waiting for slow disk or network I/O
+     operations to complete, pointing to a storage bottleneck.
+
+Q2. What advantages does htop offer over classic top?
+     Ans: htop provides color-coded visual resource meters, mouse/keyboard scrolling, hierarchical
+     process tree view (F5), and one-key process searching/killing without typing PIDs manually.
+
+Q3. What does non-zero 'si' and 'so' in vmstat indicate?
+     Ans: Active swap-in (si) and swap-out (so) values mean the system has exhausted physical RAM
+     and is paging memory to/from disk, causing severe performance degradation (thrashing).
+
+====================================================================================================
+END OF PROGRAM 13 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

@@ -1,0 +1,130 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 12  (Page 61 of the practical file)
+
+TITLE   : Understanding Virtualization by Creating and Using a Virtual Machine in Oracle VirtualBox
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO1
+====================================================================================================
+Objective
+---------
+
+To understand the architecture and practical benefits of hardware virtualization by creating,
+configuring, and operating an isolated Ubuntu Linux virtual machine (Ubuntu-Lab) inside Oracle VM
+VirtualBox.
+
+Requirements
+------------
+
+  * Host Computer/Laptop with minimum 4 GB RAM (8 GB recommended) and virtualization enabled.
+  * Oracle VM VirtualBox (Type-2 Hypervisor) and Ubuntu Linux 64-bit ISO image.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Explain Virtualization: Describe hardware virtualization, hypervisor types, and the benefits of
+    isolated virtual machines.
+  * Create the VM: Build the Ubuntu-Lab VM in Oracle VirtualBox with allocated RAM and a dynamically
+    allocated VDI disk, and install Ubuntu from the ISO.
+  * Operate the VM: Use the guest terminal to create directories and files, inspect the kernel and
+    memory, and verify virtualization with hostnamectl and df -h.
+
+Detailed Theory  -  Virtualization & Hypervisors
+------------------------------------------------
+
+Virtualization is a foundational computing technology that abstracts physical hardware resources
+(CPU, RAM, storage, NICs) to allow a single physical machine (Host) to run multiple independent
+virtual computers (Guest VMs) concurrently. The virtualization layer is called a Hypervisor (Virtual
+Machine Monitor):
+
+  * Type-1 (Bare-Metal) Hypervisor: Runs directly on bare-metal physical hardware without a host OS
+    (e.g., VMware ESXi, KVM, Microsoft Hyper-V). Used in enterprise data centers and clouds.
+  * Type-2 (Hosted) Hypervisor: Runs as an application on top of an existing host OS like Windows or
+    macOS (e.g., Oracle VirtualBox, VMware Workstation). Ideal for labs and software testing.
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | Physical Computer (Host Hardware)
+  |          |
+  |    Oracle VirtualBox (Type-2 Hypervisor)
+  |          |
+  |    Virtual Machine (Ubuntu-Lab: 2 GB RAM, 20 GB VDI)
+  |          |
+  |    Guest Operating System (Ubuntu 22.04 LTS Linux)
+  --------------------------------------------------------------------------------------------------
+
+Procedure
+---------
+
+Part A  -  VM Creation: Opened Oracle VirtualBox -> Clicked New -> Named VM 'Ubuntu-Lab' (Type:
+Linux, Version: Ubuntu 64-bit) -> Allocated 2048 MB (2 GB) RAM -> Created a 20 GB Dynamically
+Allocated VDI virtual hard disk -> Booted from Ubuntu ISO and completed OS installation.
+
+Part B  -  Using the VM: Started Ubuntu-Lab, opened the guest Terminal, and executed directory
+creation, file writing, kernel inspection, memory monitoring, and virtualization verification
+(hostnamectl, df -h).
+
+Execution & Output Screenshots
+------------------------------
+
+  [SCREENSHOT] Figure 12.1: Executing Linux Commands (pwd, ls, mkdir, echo, cat, uname -a, free -h) Inside Ubuntu-Lab VM
+               file: screenshots/figure-12-1.png
+
+  [SCREENSHOT] Figure 12.2: Confirming Oracle Virtualization Chassis (hostnamectl) and 20 GB Virtual Disk Partition (df -h /)
+               file: screenshots/figure-12-2.png
+
+Observation Table
+-----------------
+
++--------+-------------------------------+--------------------------------------------------+
+| S. No. | Activity / Parameter          | Observed Value                                   |
++========+===============================+==================================================+
+| 1      | Virtualization Software       | Oracle VM VirtualBox (Type-2 Hypervisor)         |
++--------+-------------------------------+--------------------------------------------------+
+| 2      | Virtual Machine Name          | Ubuntu-Lab                                       |
++--------+-------------------------------+--------------------------------------------------+
+| 3      | Guest Operating System        | Ubuntu 22.04.4 LTS Linux (64-bit)                |
++--------+-------------------------------+--------------------------------------------------+
+| 4      | RAM Allocated                 | 2048 MB (2 GB; 1.9 GiB usable by kernel)         |
++--------+-------------------------------+--------------------------------------------------+
+| 5      | Virtual Hard Disk             | 20 GB VDI (Dynamically Allocated; /dev/sda3 19G) |
++--------+-------------------------------+--------------------------------------------------+
+| 6      | Directory Created             | lab (/home/sambhavjain/lab)                     |
++--------+-------------------------------+--------------------------------------------------+
+| 7      | File Created & Content        | test.txt -> 'Virtualization Lab'                 |
++--------+-------------------------------+--------------------------------------------------+
+| 8      | Virtualization Detected by OS | Chassis: vm | Virtualization: oracle             |
++--------+-------------------------------+--------------------------------------------------+
+
+Result
+------
+
+A virtual machine named Ubuntu-Lab was successfully created using Oracle VirtualBox, Ubuntu Linux
+was installed, and all Linux operations and virtualization diagnostics were verified inside the
+isolated guest environment.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is the difference between Type-1 and Type-2 hypervisors?
+     Ans: Type-1 hypervisors run directly on physical hardware (higher performance, used in cloud
+     servers), whereas Type-2 hypervisors run inside a host operating system (easier for personal
+     desktop labs).
+
+Q2. How does Linux know it is running inside a Virtual Machine?
+     Ans: Utilities like hostnamectl and systemd-detect-virt inspect CPUID hypervisor flags and
+     virtual DMI/BIOS strings exposed by Oracle VirtualBox.
+
+Q3. What are two key advantages of virtualization?
+     Ans: Hardware consolidation (running multiple OSes on one physical machine) and strong
+     fault/security isolation (crashes or experiments inside a VM do not harm the host OS).
+
+====================================================================================================
+END OF PROGRAM 12 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================

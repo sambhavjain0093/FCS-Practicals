@@ -1,0 +1,170 @@
+====================================================================================================
+FUNDAMENTALS OF COMPUTER SCIENCE (26CSE0107) - PRACTICAL FILE
+Chitkara University, Punjab | B.E. Computer Science & Engineering
+====================================================================================================
+PROGRAM 5  (Page 33 of the practical file)
+
+TITLE   : Process Creation and Management using System Calls (fork(), exec(), wait())
+
+Student : Sambhav Jain
+Roll No : 2610990093
+Group   : G9   |   Semester / Batch : Ist (Semester 1), Batch 2026
+Faculty : Dr. Sunil Gupta, Associate Professor
+Mapped Course Outcome(s) : CO3
+====================================================================================================
+Objective
+---------
+
+To gain hands-on experience in POSIX process creation and lifecycle management in Linux using
+fork(), exec(), and wait() system calls, studying parent-child Process IDs (PID/PPID), address-space
+replacement, synchronization, and process tree inspection.
+
+Specific Learning Outcomes
+--------------------------
+
+  * Spawn child processes using fork() and branch execution paths cleanly based on PID return
+    values.
+  * Overwrite a child process's memory image with a new executable binary using execlp().
+  * Synchronize parent execution with child termination using wait() and decode exit codes with
+    WIFEXITED and WEXITSTATUS.
+  * Inspect running process hierarchies and states using ps and pstree.
+
+Detailed Theory  -  Linux Process Lifecycle & POSIX System Calls
+----------------------------------------------------------------
+
+A process is an active instance of a running program managed by the Linux kernel via a Process
+Control Block (task_struct). Each process has a unique Process ID (PID) and a Parent Process ID
+(PPID). Linux transitions processes across states: Running/Runnable (R), Interruptible Sleep (S),
+Uninterruptible Sleep (D), Stopped (T), and Zombie (Z  -  terminated, awaiting parent wait()
+reaping).
+
+  * fork(): Duplicates the calling process, creating a child with an identical copy-on-write virtual
+    address space. Returns 0 to the child, the child's positive PID to the parent, and -1 on error.
+  * exec() family (e.g., execlp): Replaces the current process's code, data, heap, and stack
+    segments with a new executable program while retaining the same PID. Only returns if an error
+    occurs.
+  * wait() / waitpid(): Suspends the parent process until a child terminates, collects the child's
+    exit status, and removes the child's entry from the kernel process table (preventing zombie
+    processes).
+
+Part 1: Basic Process Creation with fork() (fork_demo.c)
+--------------------------------------------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | #include <stdio.h>      // For printf() and perror()
+  | #include <stdlib.h>     // For exit() and EXIT_FAILURE
+  | #include <unistd.h>     // For fork(), getpid(), and getppid()
+  | #include <sys/types.h>  // For pid_t
+  | 
+  | int main() {
+  |     pid_t pid = fork();
+  |     if (pid < 0) {
+  |         perror("Fork failed");
+  |         exit(EXIT_FAILURE);
+  |     } else if (pid == 0) {
+  |         // Child execution path
+  |         printf("[CHILD]  PID: %d | Parent PID (PPID): %d\n", getpid(), getppid());
+  |     } else {
+  |         // Parent execution path
+  |         printf("[PARENT] PID: %d | Spawned Child PID: %d\n", getpid(), pid);
+  |     }
+  |     return 0;
+  | }
+  --------------------------------------------------------------------------------------------------
+
+Part 2: Replacing Process Image with exec() (exec_demo.c)
+---------------------------------------------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | #include <stdio.h>      // For printf() and perror()
+  | #include <stdlib.h>     // For exit() and EXIT_FAILURE
+  | #include <unistd.h>     // For fork() and execlp()
+  | #include <sys/types.h>  // For pid_t
+  | 
+  | int main() {
+  |     pid_t pid = fork();
+  |     if (pid < 0) {
+  |         perror("Fork failed");
+  |         exit(EXIT_FAILURE);
+  |     } else if (pid == 0) {
+  |         printf("[CHILD] Replacing process image with 'ls -l'...\n");
+  |         execlp("ls", "ls", "-l", NULL);
+  |         // Reached ONLY if execlp fails
+  |         perror("execlp failed");
+  |         exit(EXIT_FAILURE);
+  |     } else {
+  |         printf("[PARENT] Child spawned. Parent continuing execution...\n");
+  |     }
+  |     return 0;
+  | }
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 5.1: Compiling and Executing fork_demo.c and exec_demo.c
+               file: screenshots/figure-5-1.png
+
+Part 3: Parent-Child Synchronization with wait() (wait_demo.c)
+--------------------------------------------------------------
+
+  ---------------------------------------- [ code / commands ] --------------------------------------
+  | #include <stdio.h>      // For printf() and perror()
+  | #include <stdlib.h>     // For exit() and EXIT_FAILURE
+  | #include <unistd.h>     // For fork() and sleep()
+  | #include <sys/types.h>  // For pid_t
+  | #include <sys/wait.h>   // For wait(), WIFEXITED(), and WEXITSTATUS()
+  | 
+  | int main() {
+  |     int status;
+  |     pid_t pid = fork();
+  |     if (pid < 0) {
+  |         perror("Fork failed");
+  |         exit(EXIT_FAILURE);
+  |     } else if (pid == 0) {
+  |         printf("[CHILD] Working... sleeping for 2 seconds.\n");
+  |         sleep(2);
+  |         printf("[CHILD] Exiting with status code 42.\n");
+  |         exit(42);
+  |     } else {
+  |         printf("[PARENT] Waiting for child (PID: %d) to complete...\n", pid);
+  |         pid_t terminated_child = wait(&status);
+  |         if (WIFEXITED(status)) {
+  |             printf("[PARENT] Child PID %d finished normally with exit code: %d\n",
+  |                    terminated_child, WEXITSTATUS(status));
+  |         }
+  |     }
+  |     return 0;
+  | }
+  --------------------------------------------------------------------------------------------------
+
+  [SCREENSHOT] Figure 5.2: Synchronized Parent-Child Output with wait() and Active Process Listing (ps -f)
+               file: screenshots/figure-5-2.png
+
+  [SCREENSHOT] Figure 5.3: Inspecting Parent-Child Process Tree (pstree) and Live States (ps -eo pid,ppid,stat,cmd)
+               file: screenshots/figure-5-3.png
+
+Result
+------
+
+All three POSIX process-control C programs (fork_demo.c, exec_demo.c, wait_demo.c) compiled cleanly
+with gcc -Wall and executed as expected. The parent accurately received the child's PID, execlp()
+replaced the child image with /bin/ls, and wait() successfully captured child exit code 42.
+
+Viva-Voce / Conceptual Review Questions
+---------------------------------------
+
+Q1. What is a Zombie process and how does wait() prevent it?
+     Ans: A zombie (defunct) process has finished execution but still retains an entry in the kernel
+     process table so its parent can read its exit status. Calling wait() or waitpid() reaps the
+     status and frees the table slot.
+
+Q2. What is an Orphan process?
+     Ans: An orphan process is a running child whose parent terminated before it; the Linux kernel
+     immediately reparents it to PID 1 (systemd/init).
+
+Q3. Why is NULL passed as the final argument to execlp()?
+     Ans: execlp() accepts a variable-length argument list (argv[]) and requires a terminating NULL
+     pointer to know where the argument list ends.
+
+====================================================================================================
+END OF PROGRAM 5 - Sambhav Jain (2610990093) - Chitkara University, Punjab
+Screenshots referenced above are stored in the 'screenshots' folder next to this file.
+====================================================================================================
